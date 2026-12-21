@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Arun Dixit — Computational &amp; Mechanical Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Abhishek Arun Dixit, Computational Engineer (M.Sc.) specializing in CFD, DEM-CFD coupling, radiative heat transfer, TPMS heat exchangers, and multiphysics simulation at DLR and Ruhr University Bochum."
+  />
+  <meta property="og:title" content="Abhishek Arun Dixit — Computational Engineer" />
+  <meta
+    property="og:description"
+    content="CFD, heat transfer, multiphysics simulation, and numerical model development at DLR and Ruhr University Bochum."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Abhishek Arun Dixit home">
+        <span class="brand-mark" aria-hidden="true">AD</span>
+        <span class="brand-text">Abhishek Dixit</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <canvas id="flow-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-gradient" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>M.Sc. Computational Engineering &middot; Bochum, Germany</span>
+          </div>
+
+          <h1 class="hero-title">Abhishek Arun Dixit</h1>
+          <p class="hero-role">
+            Computational Engineer <span class="role-sep" aria-hidden="true">/</span> Mechanical Engineer
+          </p>
+
+          <p class="hero-summary">
+            Simulating complex fluid, thermal, and particulate physics at the
+            <strong>German Aerospace Center (DLR)</strong> and
+            <strong>Ruhr University Bochum</strong> — from TPMS heat-exchanger optimization
+            to C++ DEM-CFD coupling and Monte-Carlo radiative heat transfer.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="mailto:abhi.dixit.work@gmail.com" class="social-link" aria-label="Email Abhishek">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>abhi.dixit.work@gmail.com</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/abhishekdixit01"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>linkedin.com/in/abhishekdixit01</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile snapshot">
+          <div class="portrait-frame">
+            <!-- To display your portrait photo, save it to assets/profile.jpg and uncomment the <img> below: -->
+            <!-- <img src="assets/profile.jpg" alt="Portrait of Abhishek Arun Dixit" class="portrait-img" /> -->
+            <div class="portrait-fallback" aria-label="AD monogram placeholder">
+              <span>AD</span>
+              <small>Computational Physics</small>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">1.0</span>
+              <span class="metric-label">Master Thesis</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">1.4</span>
+              <span class="metric-label">M.Sc. Grade</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">1.1</span>
+              <span class="metric-label">B.E. Grade</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">C++ / Py</span>
+              <span class="metric-label">Core Stack</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Research Pillars -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 &middot; Profile</span>
+          <h2 class="section-title">Bridging physics, numerical methods &amp; automation</h2>
+        </div>
+
+        <div class="about-layout reveal">
+          <p class="about-lead">
+            Computational Engineer (M.Sc.) with a background in Mechanical Engineering and
+            hands-on research experience in <strong>computational fluid dynamics (CFD)</strong>,
+            <strong>heat transfer</strong>, and <strong>multiphysics simulations</strong> at the
+            German Aerospace Center (DLR) and Ruhr University Bochum.
+          </p>
+          <p class="about-body">
+            I specialize in building numerical models, coupled simulations, and automated
+            engineering pipelines using OpenFOAM, ANSYS Fluent, Cantera, C++, and Python. My work
+            spans aerothermal analysis of next-generation heat exchangers, fluid&ndash;particle
+            interactions, radiative heat transfer, and thermochemical process modeling.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+              </svg>
+            </div>
+            <h3>Aerothermal &amp; TPMS Design</h3>
+            <p>
+              Parameterized TPMS heat exchangers generated via Python and nTopology, evaluated with
+              Ansys Fluent, one-way FSI, and response-surface optimization in optiSLang.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="3"></circle>
+                <circle cx="17" cy="9" r="2.5"></circle>
+                <circle cx="12" cy="17" r="3"></circle>
+                <path d="M10.7 9.5 14.6 9.1M9.5 10.6 10.8 14.2M15.8 11.2 13.8 14.5"></path>
+              </svg>
+            </div>
+            <h3>DEM-CFD &amp; Thermochemistry</h3>
+            <p>
+              Particulate flow and reactive coupling combining OpenFOAM, LEAT&rsquo;s in-house C++
+              DEM code, and Cantera for mass- and energy-conserving process models.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+              </svg>
+            </div>
+            <h3>Radiative Heat Transfer</h3>
+            <p>
+              Surface-to-surface radiation models in C++ and probabilistic Monte-Carlo Ray Tracing
+              (MCRT) to quantify geometric view factors in graphite Pebble Bed Reactors.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 &middot; Experience</span>
+          <h2 class="section-title">Research &amp; engineering experience</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- Role 1 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-date">03.2026 &ndash; 09.2026</span>
+              <span class="timeline-loc">Cottbus, Germany</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div>
+                  <h3>Working Student &mdash; German Aerospace Center (DLR)</h3>
+                  <p class="timeline-org">Institute of Electrified Aero-Engines</p>
+                </div>
+                <span class="badge badge-accent">Aerospace</span>
+              </div>
+              <ul class="detail-list">
+                <li>Research and development in aero-thermal performance of TPMS heat exchangers.</li>
+                <li>CFD simulations of TPMS-based heat exchangers using Ansys Fluent.</li>
+                <li>Generated parameterized TPMS geometries using Python-based scripts and nTopology.</li>
+                <li>Performed CFD-coupled structural FEM analyses (one-way FSI) of pressure- and thermally loaded heat exchangers.</li>
+                <li>Conducted sensitivity studies and design optimization using Ansys optiSLang, including data-driven response-surface models.</li>
+                <li>Developed an automated end-to-end pipeline integrating Python geometry generation, Ansys Fluent, Mechanical, and optiSLang for one-click execution.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Ansys Fluent</span>
+                <span class="tag">Ansys Mechanical</span>
+                <span class="tag">optiSLang</span>
+                <span class="tag">nTopology</span>
+                <span class="tag">Python</span>
+                <span class="tag">One-way FSI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-date">02.2026 &ndash; 08.2026</span>
+              <span class="timeline-loc">Bochum, Germany</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div>
+                  <h3>Master Thesis &mdash; Ruhr University Bochum</h3>
+                  <p class="timeline-org">Institute of Energy Systems and Energy Process Technology (LEAT)</p>
+                </div>
+                <span class="badge badge-highlight">Grade: 1.0</span>
+              </div>
+              <ul class="detail-list">
+                <li>DEM implementation of surface-to-surface radiation models using C++ for the LEAT-DEM framework.</li>
+                <li>Probabilistic Monte-Carlo Ray Tracing (MCRT) simulations to evaluate geometric view factors between particles.</li>
+                <li>DEM simulation of graphite Pebble Bed Reactors (PBRs) using radiation models to estimate effective radiative heat conductivity and thermal evolution of graphite particles.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">C++</span>
+                <span class="tag">LEAT-DEM</span>
+                <span class="tag">MCRT</span>
+                <span class="tag">Radiation Modeling</span>
+                <span class="tag">Pebble Bed Reactors</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-date">09.2024 &ndash; 02.2026</span>
+              <span class="timeline-loc">Bochum, Germany</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div>
+                  <h3>Student Research Assistant &mdash; Ruhr University Bochum</h3>
+                  <p class="timeline-org">Institute of Energy Systems and Energy Process Technology (LEAT)</p>
+                </div>
+                <span class="badge">Research</span>
+              </div>
+              <ul class="detail-list">
+                <li>DEM-CFD simulation research modeling complex particulate flow behavior using OpenFOAM and LEAT&rsquo;s in-house DEM source code.</li>
+                <li>Modeled heat transfer phenomena supported by systematic parametric studies.</li>
+                <li>Implemented 0D/1D DEM-CFD coupling flow behavior using C++ and Python-based scripting.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">OpenFOAM</span>
+                <span class="tag">DEM-CFD</span>
+                <span class="tag">C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">Heat Transfer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-kicker">03 &middot; Selected Work</span>
+            <h2 class="section-title">Simulation &amp; software projects</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="dem-cfd" role="tab" aria-selected="false">DEM &amp; CFD</button>
+            <button type="button" class="filter-btn" data-filter="fem-mech" role="tab" aria-selected="false">FEM &amp; Mechanics</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="dem-cfd" data-project="voronoi">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 140" class="proj-svg">
+                <g fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2">
+                  <polygon points="10,10 95,18 110,72 52,96 8,62" />
+                  <polygon points="95,18 182,12 204,64 148,94 110,72" />
+                  <polygon points="182,12 276,20 308,74 242,102 204,64" />
+                  <polygon points="52,96 110,72 148,94 128,132 42,130" />
+                  <polygon points="148,94 204,64 242,102 212,134 128,132" />
+                </g>
+                <g class="svg-accent-fill">
+                  <ellipse cx="60" cy="52" rx="14" ry="9" transform="rotate(-18 60 52)" />
+                  <ellipse cx="146" cy="48" rx="15" ry="10" transform="rotate(22 146 48)" />
+                  <ellipse cx="242" cy="54" rx="13" ry="9" transform="rotate(-10 242 54)" />
+                  <ellipse cx="96" cy="106" rx="13" ry="8" transform="rotate(14 96 106)" />
+                  <ellipse cx="188" cy="104" rx="15" ry="9" transform="rotate(-24 188 104)" />
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-date">04.2025 &ndash; 09.2025</span>
+              <h3>Voronoi &amp; RDF Analysis of Non-Spherical Particle Beds</h3>
+              <p>
+                Quantified how particle shape governs packing and porosity using DEM, Pomelo Voronoi
+                tessellation, and parallelized Python post-processing.
+              </p>
+              <div class="tag-row">
+                <span class="tag">DEM</span>
+                <span class="tag">Pomelo</span>
+                <span class="tag">Python</span>
+              </div>
+              <button type="button" class="text-btn project-open-btn" data-project="voronoi">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="dem-cfd" data-project="calcination">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 140" class="proj-svg">
+                <rect x="36" y="22" width="248" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+                <line x1="160" y1="22" x2="160" y2="118" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 4" />
+                <path d="M44 102 C 95 96, 128 52, 160 36 C 192 52, 225 96, 276 102" fill="none" class="svg-accent-stroke" stroke-width="2.2" />
+                <path d="M44 46 C 102 48, 128 76, 160 88 C 192 76, 218 48, 276 46" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="5 3" />
+                <g class="svg-accent-fill" opacity="0.65">
+                  <circle cx="88" cy="70" r="4" />
+                  <circle cx="116" cy="54" r="3.5" />
+                  <circle cx="160" cy="64" r="4.5" />
+                  <circle cx="204" cy="54" r="3.5" />
+                  <circle cx="232" cy="70" r="4" />
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-date">09.2024 &ndash; 04.2025</span>
+              <h3>1D Radial Calcination Simulation on Shaft-Type Kiln</h3>
+              <p>
+                Built a coupled 0D/1D CFD-DEM model combining a Cantera-based Python fluid solver
+                with C++ solid-state modeling, verified for mass and energy conservation.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Cantera</span>
+                <span class="tag">C++</span>
+                <span class="tag">CFD-DEM</span>
+              </div>
+              <button type="button" class="text-btn project-open-btn" data-project="calcination">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="fem-mech" data-project="fem-oop">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 140" class="proj-svg">
+                <g fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2">
+                  <path d="M40,28 L100,28 L160,34 L220,44 L280,58" />
+                  <path d="M40,68 L100,68 L160,72 L220,82 L280,94" />
+                  <path d="M40,108 L100,108 L160,112 L220,120 L280,130" />
+                  <path d="M40,28 L40,108 M100,28 L100,108 M160,34 L160,112 M220,44 L220,120 M280,58 L280,130" />
+                  <path d="M40,28 L100,68 M100,28 L160,72 M160,34 L220,82 M220,44 L280,94" />
+                  <path d="M40,68 L100,108 M100,68 L160,112 M160,72 L220,120 M220,82 L280,130" />
+                </g>
+                <g class="svg-accent-fill">
+                  <circle cx="40" cy="28" r="3" />
+                  <circle cx="100" cy="68" r="3" />
+                  <circle cx="160" cy="72" r="3" />
+                  <circle cx="220" cy="82" r="3.5" />
+                  <circle cx="280" cy="94" r="4" />
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-date">07.2024 &ndash; 09.2024</span>
+              <h3>Object-Oriented 2D Finite Element Tool</h3>
+              <p>
+                Engineered a custom 2D FEM solver for plane stress and plane strain conditions with
+                from-scratch meshing and VTK post-processing visualization.
+              </p>
+              <div class="tag-row">
+                <span class="tag">OOP</span>
+                <span class="tag">2D FEM</span>
+                <span class="tag">VTK</span>
+              </div>
+              <button type="button" class="text-btn project-open-btn" data-project="fem-oop">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="fem-mech" data-project="johnson-cook">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 140" class="proj-svg">
+                <rect x="44" y="82" width="232" height="36" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.4" />
+                <polygon points="134,18 186,18 186,62 160,96 134,62" fill="none" class="svg-accent-stroke" stroke-width="2" />
+                <path d="M138,84 C 118,74 102,52 114,36 C 122,26 128,42 122,56" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.8" />
+                <path d="M182,84 C 202,74 218,52 206,36 C 198,26 192,42 198,56" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.8" />
+                <line x1="160" y1="6" x2="160" y2="118" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-date">05.2024 &ndash; 09.2024</span>
+              <h3>Damage Mechanics with the Johnson-Cook Model</h3>
+              <p>
+                Simulated drilling chip formation in Abaqus using explicit dynamics, mass scaling,
+                and Johnson-Cook damage initiation and evolution criteria.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Abaqus</span>
+                <span class="tag">Explicit FEM</span>
+                <span class="tag">Johnson-Cook</span>
+              </div>
+              <button type="button" class="text-btn project-open-btn" data-project="johnson-cook">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card reveal" data-category="fem-mech" data-project="crash-box">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 140" class="proj-svg">
+                <rect x="40" y="24" width="10" height="92" fill="currentColor" fill-opacity="0.35" />
+                <polyline points="50,36 86,28 112,42 146,26 174,40 210,34 256,34" fill="none" class="svg-accent-stroke" stroke-width="2" />
+                <polyline points="50,104 86,112 112,98 146,114 174,100 210,106 256,106" fill="none" class="svg-accent-stroke" stroke-width="2" />
+                <rect x="256" y="24" width="18" height="92" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                <line x1="298" y1="70" x2="278" y2="70" class="svg-accent-stroke" stroke-width="2" />
+                <polyline points="284,64 278,70 284,76" fill="none" class="svg-accent-stroke" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-date">05.2024 &ndash; 09.2024</span>
+              <h3>Parametric Crash Box Study for Automotive Safety</h3>
+              <p>
+                Evaluated explicit dynamic buckling, failure mechanisms, and optimal material
+                parameters using coupled plasticity and damage models.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Explicit Dynamics</span>
+                <span class="tag">Plasticity</span>
+                <span class="tag">Parametric Study</span>
+              </div>
+              <button type="button" class="text-btn project-open-btn" data-project="crash-box">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Languages -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 &middot; Capabilities</span>
+          <h2 class="section-title">Technical toolkit &amp; languages</h2>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-grid reveal">
+            <div class="skill-card">
+              <h3>CFD &amp; Simulation</h3>
+              <div class="chip-list">
+                <span class="chip">OpenFOAM</span>
+                <span class="chip">Ansys Fluent</span>
+                <span class="chip">Cantera</span>
+                <span class="chip">LEAT-DEM</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <h3>FEM &amp; Optimization</h3>
+              <div class="chip-list">
+                <span class="chip">Abaqus</span>
+                <span class="chip">Ansys Mechanical</span>
+                <span class="chip">Ansys optiSLang</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <h3>Programming &amp; Visualization</h3>
+              <div class="chip-list">
+                <span class="chip">Python</span>
+                <span class="chip">C++</span>
+                <span class="chip">Java</span>
+                <span class="chip">MATLAB</span>
+                <span class="chip">VTK</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <h3>CAD &amp; Meshing</h3>
+              <div class="chip-list">
+                <span class="chip">nTopology</span>
+                <span class="chip">SolidWorks</span>
+                <span class="chip">Ansys DM / SC</span>
+                <span class="chip">Salome</span>
+                <span class="chip">MeshLab</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="languages-card reveal">
+            <h3>Languages</h3>
+            <div class="lang-item">
+              <div class="lang-row">
+                <span>English</span>
+                <span class="lang-level">Fluent (C1)</span>
+              </div>
+              <div class="lang-bar"><span style="width: 90%"></span></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-row">
+                <span>German</span>
+                <span class="lang-level">Intermediate (B1)</span>
+              </div>
+              <div class="lang-bar"><span style="width: 60%"></span></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-row">
+                <span>Hindi</span>
+                <span class="lang-level">Native</span>
+              </div>
+              <div class="lang-bar"><span style="width: 100%"></span></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-row">
+                <span>Marathi</span>
+                <span class="lang-level">Native</span>
+              </div>
+              <div class="lang-bar"><span style="width: 100%"></span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & References -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 &middot; Education</span>
+          <h2 class="section-title">Academic background &amp; references</h2>
+        </div>
+
+        <div class="edu-grid reveal">
+          <article class="edu-card">
+            <span class="edu-date">10.2023 &ndash; Present</span>
+            <h3>M.Sc. Computational Engineering</h3>
+            <p class="edu-inst">Ruhr University Bochum, Germany</p>
+            <div class="edu-grades">
+              <span class="badge">Overall: 1.4</span>
+              <span class="badge badge-highlight">Thesis: 1.0</span>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <span class="edu-date">01.2021 &ndash; 05.2023</span>
+            <h3>B.E. Mechanical Engineering</h3>
+            <p class="edu-inst">Mumbai University, India</p>
+            <div class="edu-grades">
+              <span class="badge">Grade: 1.1</span>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <span class="edu-date">07.2017 &ndash; 10.2020</span>
+            <h3>Diploma in Mechanical Engineering</h3>
+            <p class="edu-inst">MSBTE, India</p>
+            <div class="edu-grades">
+              <span class="badge">Grade: 1.6</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="refs-panel reveal">
+          <div class="refs-head">
+            <h3>Academic &amp; Research References</h3>
+            <span class="refs-note">Contact details available upon request</span>
+          </div>
+          <div class="refs-grid">
+            <div class="ref-item">
+              <strong>Dr.-Ing. Stefan Kazula</strong>
+              <span>Department Head, Component Technologies Department &middot; DLR Institute of Electrified Aero Engines, Cottbus</span>
+            </div>
+            <div class="ref-item">
+              <strong>Dr.-Ing. Bo Jaeger</strong>
+              <span>Research Assistant &middot; Institute of Energy Systems and Energy Process Technology (LEAT), Ruhr University Bochum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-layout reveal">
+          <div class="contact-info">
+            <span class="section-kicker">06 &middot; Contact</span>
+            <h2 class="section-title">Let&rsquo;s build &amp; simulate something impactful</h2>
+            <p class="contact-lead">
+              Open to full-time roles, research collaborations, and conversations around CFD,
+              heat transfer, multiphysics modeling, and simulation automation.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:abhi.dixit.work@gmail.com" class="contact-value">abhi.dixit.work@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-copy="abhi.dixit.work@gmail.com">
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <a
+                    href="https://www.linkedin.com/in/abhishekdixit01"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-value"
+                  >
+                    linkedin.com/in/abhishekdixit01
+                  </a>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/abhishekdixit01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="copy-btn"
+                >
+                  Open
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Bochum, Germany</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3>Send a message</h3>
+            <div class="form-field">
+              <label for="sender-name">Your name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-email">Email address</label>
+              <input type="email" id="sender-email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Abhishek, I'd love to connect about..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Compose Email
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+            <p class="form-hint" id="form-status" role="status" aria-live="polite">
+              Opens your default email client with a pre-filled message.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Abhishek Arun Dixit &middot; Bochum, Germany</p>
+      <a href="#top" class="footer-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="project-date" id="modal-date"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <ul class="detail-list" id="modal-bullets"></ul>
+      <div class="tag-row" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
