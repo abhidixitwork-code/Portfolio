@@ -72,6 +72,7 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -145,6 +146,11 @@ textarea {
   margin-bottom: 0.5rem;
 }
 
+/* Allow long German compounds to wrap inside narrow cards. */
+:lang(de):is(h2, h3, p, li, .tag, .metric-label, .ref-item span) {
+  hyphens: auto;
+}
+
 .section-title {
   margin: 0;
   font-family: var(--font-display);
@@ -200,6 +206,7 @@ textarea {
 }
 
 .nav-links {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 1.6rem;
@@ -227,9 +234,47 @@ textarea {
 }
 
 .nav-actions {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.language-switch:not([hidden]) {
+  display: inline-flex;
+  align-items: stretch;
+  height: 38px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.language-switch button {
+  min-width: 2.4rem;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 0.875rem/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.language-switch button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.language-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .icon-btn {
@@ -338,6 +383,7 @@ textarea {
 }
 
 .status-dot {
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1129,7 +1175,8 @@ a.contact-value:hover {
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
-  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1355,14 +1402,22 @@ a.contact-value:hover {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1024px) {
   .nav-links {
     display: none;
   }
   .mobile-menu-btn {
     display: grid;
   }
+}
 
+@media (min-width: 1025px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
   .section {
     padding: 4rem 0;
   }
@@ -1385,5 +1440,69 @@ a.contact-value:hover {
 
   .contact-form {
     padding: 1.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+    line-height: 1.15;
+  }
+
+  .brand-mark {
+    flex-shrink: 0;
+  }
+
+  .nav-actions {
+    gap: 0.375rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .filter-group {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    padding-inline: 0.4rem;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+
+  .timeline-meta,
+  .contact-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .modal-dialog {
+    padding: 1.25rem;
+  }
+
+  .modal-title {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-text {
+    display: none;
+  }
+
+  .metric-item {
+    padding-inline: 0.5rem;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

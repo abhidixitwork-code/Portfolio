@@ -67,48 +67,332 @@
     },
   };
 
-  /* ------------------------------------------------------------------------
-     Theme Toggle (Light / Dark) with persistence
-     ------------------------------------------------------------------------ */
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // English defaults live in index.html. Each key matches a data-i18n attribute.
+  const DE = {
+    pageTitle: "Abhishek Arun Dixit — Simulationsingenieur und Maschinenbauingenieur",
+    description: "Portfolio von Abhishek Arun Dixit, M.Sc. Computational Engineering. Schwerpunkte am DLR und an der Ruhr-Universität Bochum sind CFD, DEM-CFD-Kopplung, Wärmestrahlung, TPMS-Wärmetauscher und Multiphysik-Simulationen.",
+    shareTitle: "Abhishek Arun Dixit — Simulationsingenieur",
+    shareDescription: "Strömungssimulation, Wärmeübertragung, Multiphysik und numerische Modellentwicklung am DLR und an der Ruhr-Universität Bochum.",
+    skip: "Zum Hauptinhalt",
+    home: "Abhishek Arun Dixit – Startseite",
+    navigation: "Hauptnavigation",
+    navAbout: "Profil",
+    navExperience: "Erfahrung",
+    navProjects: "Projekte",
+    navSkills: "Kenntnisse",
+    navEducation: "Ausbildung",
+    navContact: "Kontakt",
+    language: "Sprache",
+    locationLine: "M.Sc. Computational Engineering · Bochum, Deutschland",
+    roleSimulation: "Simulationsingenieur",
+    roleMechanical: "Maschinenbauingenieur",
+    explore: "Projekte ansehen",
+    getInTouch: "Kontakt aufnehmen",
+    emailLink: "E-Mail an Abhishek schreiben",
+    linkedinLink: "LinkedIn-Profil",
+    profileCard: "Kurzprofil",
+    monogram: "Monogramm AD",
+    physics: "Computergestützte Physik",
+    thesisGrade: "1,0",
+    thesis: "Masterarbeit",
+    masterGrade: "1,4",
+    master: "Masternote",
+    bachelorGrade: "1,1",
+    bachelor: "Bachelornote",
+    stack: "Sprachen",
+    profileSection: "01 · Profil",
+    profileTitle: "Physik, numerische Methoden und Automatisierung",
+    profileBody: "Mit OpenFOAM, Ansys Fluent, Cantera, C++ und Python entwickle ich numerische Modelle, kopple Simulationen und automatisiere Berechnungsabläufe. Ich untersuche die Aerothermik neuartiger Wärmetauscher, Wechselwirkungen zwischen Fluiden und Partikeln, Wärmestrahlung und thermochemische Prozesse.",
+    tpmsTitle: "Aerothermik und TPMS-Auslegung",
+    tpmsBody: "Mit Python und nTopology erstelle ich parametrische Modelle von TPMS-Wärmetauschern. Für die Analyse nutze ich Ansys Fluent und eine einseitige Fluid-Struktur-Kopplung. Die Geometrie optimiere ich mit Antwortflächenmodellen in optiSLang.",
+    couplingTitle: "DEM-CFD und Thermochemie",
+    couplingBody: "Für die Simulation reagierender Partikelströmungen kopple ich OpenFOAM mit dem in C++ entwickelten DEM-Programm des LEAT und Cantera. Dabei achte ich auf die Erhaltung von Masse und Energie.",
+    radiationTitle: "Wärmestrahlung",
+    radiationBody: "Ich modelliere den Strahlungsaustausch zwischen Oberflächen in C++ und berechne mit Monte-Carlo-Raytracing (MCRT) die Sichtfaktoren zwischen Graphitkugeln in Kugelhaufenreaktoren.",
+    experienceSection: "02 · Erfahrung",
+    experienceTitle: "Forschung und Ingenieurpraxis",
+    cottbus: "Cottbus, Deutschland",
+    dlrRole: "Werkstudent – Deutsches Zentrum für Luft- und Raumfahrt (DLR)",
+    dlrInstitute: "Institut für Elektrifizierte Luftfahrtantriebe",
+    aerospace: "Luft- und Raumfahrt",
+    dlrResearch: "Untersuchung der aerothermischen Leistungsfähigkeit von TPMS-Wärmetauschern.",
+    dlrCFD: "CFD-Simulationen von TPMS-Wärmetauschern mit Ansys Fluent.",
+    dlrGeometry: "Erstellung parametrischer TPMS-Geometrien mit Python-Skripten und nTopology.",
+    dlrFSI: "Analyse der mechanischen Belastung durch Druck und Temperatur mit einseitig gekoppelten CFD- und FEM-Simulationen.",
+    dlrOptimization: "Sensitivitätsanalysen und Designoptimierung mit datenbasierten Antwortflächenmodellen in Ansys optiSLang.",
+    dlrAutomation: "Automatisierung des gesamten Ablaufs von der Geometrieerstellung in Python bis zur Simulation und Optimierung mit Ansys Fluent, Mechanical und optiSLang.",
+    fsi: "Einseitige FSI",
+    bochum: "Bochum, Deutschland",
+    thesisRole: "Masterarbeit – Ruhr-Universität Bochum",
+    leat: "Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)",
+    thesisResult: "Note 1,0",
+    thesisCode: "Implementierung von Modellen für den Strahlungsaustausch zwischen Oberflächen in C++ für LEAT-DEM.",
+    thesisMCRT: "Berechnung der geometrischen Sichtfaktoren zwischen Partikeln mit Monte-Carlo-Raytracing (MCRT).",
+    thesisDEM: "DEM-Simulationen von Graphitschüttungen in Kugelhaufenreaktoren zur Bestimmung der effektiven Strahlungswärmeleitfähigkeit und des zeitlichen Temperaturverlaufs einzelner Kugeln.",
+    radiationModel: "Strahlungsmodellierung",
+    reactors: "Kugelhaufenreaktoren",
+    assistantRole: "Studentische Hilfskraft – Ruhr-Universität Bochum",
+    research: "Forschung",
+    assistantDEM: "Untersuchung komplexer Partikelströmungen mit gekoppelten DEM-CFD-Simulationen in OpenFOAM und der institutseigenen DEM-Software.",
+    assistantThermal: "Modellierung der Wärmeübertragung und Durchführung systematischer Parameterstudien.",
+    assistantCoupling: "Implementierung von 0D/1D-Modellen für die DEM-CFD-Kopplung mit C++ und Python.",
+    heatTransfer: "Wärmeübertragung",
+    projectSection: "03 · Ausgewählte Arbeiten",
+    projectTitle: "Simulations- und Softwareprojekte",
+    filterLabel: "Projekte nach Fachgebiet filtern",
+    filterAll: "Alle (5)",
+    filterFEM: "FEM & Mechanik",
+    voronoiTitle: "Voronoi- und RDF-Analyse von Schüttungen aus nicht kugelförmigen Partikeln",
+    voronoiIntro: "Mit DEM, Voronoi-Zerlegungen in Pomelo und paralleler Datenauswertung in Python habe ich den Einfluss der Partikelform auf Packungsdichte und Porosität untersucht.",
+    details: "Details ansehen →",
+    kilnTitle: "Radiale 1D-Simulation der Kalzinierung im Schachtofen",
+    kilnIntro: "Für ein 0D/1D-CFD-DEM-Modell habe ich einen Python-Strömungslöser auf Basis von Cantera mit einem Feststoffmodell in C++ gekoppelt und die Massen- und Energieerhaltung überprüft.",
+    solverTitle: "Objektorientierter 2D-FEM-Löser",
+    solverIntro: "Für ebene Spannungs- und Verzerrungszustände habe ich einen 2D-FEM-Löser mit eigener Netzerzeugung und Ergebnisvisualisierung in VTK entwickelt.",
+    fem2d: "2D-FEM",
+    drillingTitle: "Schädigungsmechanik mit dem Johnson-Cook-Modell",
+    drillingIntro: "In Abaqus habe ich die Spanbildung beim Bohren mit expliziter Zeitintegration, Massenskalierung und dem Johnson-Cook-Modell für Schädigungsbeginn und -entwicklung simuliert.",
+    explicitFem: "Explizite FEM",
+    crashTitle: "Parameterstudie zur Fahrzeugsicherheit am Beispiel einer Crashbox",
+    crashIntro: "Mit explizit-dynamischen Simulationen und gekoppelten Plastizitäts- und Schädigungsmodellen habe ich das Beulverhalten, die Versagensmechanismen und die optimalen Materialparameter untersucht.",
+    dynamics: "Explizite Dynamik",
+    plasticity: "Plastizität",
+    study: "Parameterstudie",
+    skillsSection: "04 · Kenntnisse",
+    skillsTitle: "Fachkenntnisse und Sprachen",
+    optimization: "FEM & Optimierung",
+    programming: "Programmierung & Visualisierung",
+    meshing: "CAD & Vernetzung",
+    languages: "Sprachen",
+    english: "Englisch",
+    fluent: "Fließend (C1)",
+    german: "Deutsch",
+    intermediate: "Mittelstufe (B1)",
+    native: "Muttersprache",
+    educationSection: "05 · Ausbildung",
+    educationTitle: "Ausbildung und Referenzen",
+    currentDates: "10.2023 – heute",
+    rub: "Ruhr-Universität Bochum, Deutschland",
+    overall: "Gesamtnote 1,4",
+    thesisMark: "Masterarbeit 1,0",
+    bachelorTitle: "B.E. Maschinenbau",
+    mumbai: "Mumbai University, Indien",
+    bachelorMark: "Note 1,1",
+    diploma: "Diploma (Maschinenbau)",
+    msbte: "MSBTE, Indien",
+    diplomaMark: "Note 1,6",
+    refsTitle: "Referenzen aus Hochschule und Forschung",
+    refsNote: "Kontaktdaten auf Anfrage",
+    dlrReference: "Leiter der Abteilung Komponententechnologien · DLR-Institut für Elektrifizierte Luftfahrtantriebe, Cottbus",
+    rubReference: "Wissenschaftlicher Mitarbeiter · Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT), Ruhr-Universität Bochum",
+    contactSection: "06 · Kontakt",
+    contactTitle: "Lassen Sie uns gemeinsam an Ihrem Projekt arbeiten",
+    contactLead: "Ich freue mich über Angebote für Vollzeitstellen, Forschungskooperationen und den fachlichen Austausch zu CFD, Wärmeübertragung, Multiphysik und der Automatisierung von Simulationen.",
+    email: "E-Mail",
+    open: "Öffnen",
+    location: "Standort",
+    messageTitle: "Nachricht schreiben",
+    name: "Ihr Name",
+    nameHint: "Erika Mustermann",
+    emailAddress: "Ihre E-Mail-Adresse",
+    emailHint: "erika@example.com",
+    message: "Nachricht",
+    messageHint: "Ich möchte mich mit Ihnen über … austauschen.",
+    compose: "E-Mail verfassen",
+    mailHint: "Öffnet Ihr E-Mail-Programm mit der vorbereiteten Nachricht.",
+    copyright: "© 2026 Abhishek Arun Dixit · Bochum, Deutschland",
+    top: "Nach oben ↑",
+    closeProject: "Projektdetails schließen",
+  };
 
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    if (themeToggle) {
-      const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-      themeToggle.setAttribute('aria-label', label);
-      themeToggle.setAttribute('title', label);
+  const PROJECTS_DE = {
+    voronoi: {
+      title: 'Strukturanalyse von Schüttungen aus nicht kugelförmigen Partikeln mit Voronoi-Zerlegung und radialen Verteilungsfunktionen',
+      summary: 'Wie beeinflusst die Partikelform die Packungsdichte, die Vernetzung der Poren und die lokale Anordnung der Partikel? Dazu habe ich DEM-Simulationen mit geometrischen Analysen der Voronoi-Zellen kombiniert.',
+      bullets: [
+        'In mehreren DEM-Simulationen habe ich die Partikelform variiert und ihren Einfluss auf die makroskopische Struktur der Schüttung untersucht.',
+        'Mit Pomelo habe ich Voronoi-Zellen erzeugt und die Porenstruktur zwischen benachbarten Partikeln ausgewertet.',
+        'Für die statistische Auswertung, die Visualisierung und die Berechnung radialer Verteilungsfunktionen (RDF) habe ich Python-Skripte entwickelt, die Daten parallel auf mehreren CPU-Kernen verarbeiten.',
+      ],
+      tags: ['DEM', 'Pomelo', 'Voronoi-Zerlegung', 'RDF', 'Python', 'Parallelisierung'],
+    },
+    calcination: {
+      title: 'Radiale 1D-Simulation der Kalzinierung in einem Schachtofen mittels CFD-DEM-Kopplung',
+      summary: 'Ich habe ein thermochemisches Modell entwickelt, das die Fluid- und Partikelphase koppelt und die Kalzinierung in radialer Richtung abbildet. Die Massen- und Energiebilanzen habe ich anhand von Literaturdaten überprüft.',
+      bullets: [
+        'Im vereinfachten 0D/1D-Modell habe ich den Zustand des Fluids mit Cantera in Python berechnet und die Feststoffphase in C++ modelliert.',
+        'Für den Datenaustausch zwischen Fluid und Partikeln habe ich eine eigene Programmierschnittstelle implementiert.',
+        'Ich habe Bilanzfehler in der Kopplung behoben und die Testfälle mit Messdaten und Literaturwerten validiert.',
+      ],
+      tags: ['Cantera', 'Python', 'C++', 'CFD-DEM-Kopplung', 'Thermochemie'],
+    },
+    'fem-oop': {
+      title: 'Entwicklung eines objektorientierten Finite-Elemente-Programms',
+      summary: 'Ich habe einen modularen 2D-FEM-Löser mit eigenen Datenstrukturen für das Berechnungsnetz und einer interaktiven Ergebnisdarstellung entwickelt.',
+      bullets: [
+        'Der Löser unterstützt sowohl den ebenen Spannungszustand als auch den ebenen Verzerrungszustand.',
+        'Die Netzerzeugung und die zugehörigen Datenstrukturen habe ich ohne externe Rechenkerne implementiert.',
+        'Mit VTK habe ich die berechneten Verschiebungs- und Spannungsfelder visualisiert und untersucht.',
+      ],
+      tags: ['Objektorientierte Programmierung', '2D-FEM', 'Ebene Spannungs- und Verzerrungszustände', 'VTK', 'Vernetzung'],
+    },
+    'johnson-cook': {
+      title: 'Numerische Analyse der Schädigungsmechanik mit dem Johnson-Cook-Modell',
+      summary: 'Mit expliziten Finite-Elemente-Simulationen in Abaqus habe ich die Materialschädigung, den Einfluss der Dehnrate und die Spanbildung beim Bohren untersucht.',
+      bullets: [
+        'Für das Bohren habe ich das Johnson-Cook-Modell für Plastizität und Schädigung in Abaqus eingesetzt.',
+        'Mit explizit-dynamischen Analysen und Massenskalierung habe ich den Beginn und den Verlauf der Schädigung bis zur Spanbildung simuliert.',
+        'Anschließend habe ich das thermomechanische Werkstoffverhalten bei den hohen Dehnraten der Zerspanung ausgewertet.',
+      ],
+      tags: ['Abaqus', 'Johnson-Cook', 'Explizite Analyse', 'Massenskalierung', 'Schädigungsmechanik'],
+    },
+    'crash-box': {
+      title: 'Parameterstudie an einer Crashbox für Kraftfahrzeuge',
+      summary: 'Ich habe Geometrie und Materialparameter einer Crashbox variiert und untersucht, wie sich diese auf die Energieaufnahme, die fortschreitende Faltenbildung und das Versagen auswirken.',
+      bullets: [
+        'Die Aufprallbelastung habe ich mit expliziter Zeitintegration und Materialmodellen für Plastizität und Schädigung simuliert.',
+        'Durch Variation von Geometrie und Werkstoffeigenschaften habe ich die maßgeblichen Versagensmechanismen ermittelt.',
+        'Ich habe Kombinationen von Materialparametern im Hinblick auf eine möglichst kontrollierte Energieaufnahme bewertet.',
+      ],
+      tags: ['Explizite Dynamik', 'Plastizität', 'Schädigungsmodellierung', 'Crashsicherheit', 'Parameterstudie'],
+    },
+  };
+
+  const UI = {
+    en: {
+      light: 'Switch to light mode', dark: 'Switch to dark mode',
+      openMenu: 'Open navigation menu', closeMenu: 'Close navigation menu',
+      copy: 'Copy', copied: 'Copied!', failed: 'Copy failed',
+      subject: 'Website inquiry from', greeting: 'Hi Abhishek,', signOff: 'Best regards,',
+      opening: 'Opening your email client with the message pre-filled…',
+    },
+    de: {
+      light: 'Zum hellen Design wechseln', dark: 'Zum dunklen Design wechseln',
+      openMenu: 'Menü öffnen', closeMenu: 'Menü schließen',
+      copy: 'Kopieren', copied: 'Kopiert!', failed: 'Kopieren fehlgeschlagen',
+      subject: 'Kontaktanfrage von', greeting: 'Hallo Abhishek,', signOff: 'Mit freundlichen Grüßen',
+      opening: 'Ihr E-Mail-Programm wird mit der vorbereiteten Nachricht geöffnet …',
+    },
+  };
+
+  // Keep the controls usable even if browser storage is disabled.
+  function readPreference(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  function savePreference(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Session only. */ }
+  }
+
+  const root = document.documentElement;
+  const switcher = document.querySelector('.language-switch');
+  const languageButtons = switcher.querySelectorAll('[data-lang]');
+  const themeToggle = document.getElementById('theme-toggle');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  const copyBtn = document.getElementById('copy-email-btn');
+  const formStatus = document.getElementById('form-status');
+  let ui = UI.en;
+  let copyState = 'copy';
+  let activeProject = null;
+
+  // Cache only original text or attributes. Never replace a form field or an icon.
+  const translations = Array.from(document.querySelectorAll('[data-i18n]'), el => {
+    const { i18n: key, i18nAttr: attr } = el.dataset;
+    const en = attr ? el.getAttribute(attr) : el.textContent;
+    return { el, attr, en, de: DE[key] ?? en };
+  });
+
+  function applyLanguage(lang) {
+    root.lang = lang;
+    ui = UI[lang];
+    for (const entry of translations) {
+      if (entry.attr) entry.el.setAttribute(entry.attr, entry[lang]);
+      else entry.el.textContent = entry[lang];
+    }
+    // The two introductions contain inline emphasis in different word orders.
+    document.querySelectorAll('[data-localized]').forEach(el => {
+      el.hidden = el.lang !== lang;
+    });
+    languageButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+    updateThemeLabel();
+    updateMenuLabel();
+    copyBtn.textContent = ui[copyState];
+    if (activeProject) renderProject(activeProject);
+  }
+
+  // Keep the current card or section in view when preceding sections change height.
+  function switchLanguage(lang) {
+    const readingLine = Math.min(200, window.innerHeight / 2);
+    const blocks = document.querySelectorAll('main section, main article, .skill-card, .languages-card, .refs-panel, .contact-form');
+    let anchor;
+    for (const block of blocks) {
+      const { top, bottom } = block.getBoundingClientRect();
+      if (top <= readingLine && bottom > readingLine) anchor = block;
+    }
+    const oldTop = anchor?.getBoundingClientRect().top;
+    applyLanguage(lang);
+    if (anchor) {
+      const shift = anchor.getBoundingClientRect().top - oldTop;
+      window.scrollBy({ top: shift, behavior: 'instant' });
     }
   }
 
-  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+  // An explicit link (e.g. ?lang=de#projects) takes priority over a saved choice.
+  const urlLanguage = new URLSearchParams(location.search).get('lang');
+  const linkedLanguage = urlLanguage === 'de' || urlLanguage === 'en';
+  const savedLanguage = readPreference('portfolio-language');
+  const initialLanguage = linkedLanguage ? urlLanguage : (savedLanguage === 'de' ? 'de' : 'en');
 
-  themeToggle?.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    localStorage.setItem('theme', next);
+  languageButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      if (lang !== root.lang) switchLanguage(lang);
+      savePreference('portfolio-language', lang);
+      const url = new URL(location.href);
+      if (url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        try { history.replaceState(history.state, '', url); } catch { /* Local file URLs may be read-only. */ }
+      }
+    });
   });
 
   /* ------------------------------------------------------------------------
-     Mobile Navigation Drawer
+     Theme and mobile navigation
      ------------------------------------------------------------------------ */
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
+  function updateThemeLabel() {
+    const label = root.dataset.theme === 'dark' ? ui.light : ui.dark;
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
 
-  mobileBtn?.addEventListener('click', () => {
-    const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
-    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-    mobileNav.hidden = isOpen;
+  function updateMenuLabel() {
+    mobileBtn.setAttribute('aria-label', mobileNav.hidden ? ui.openMenu : ui.closeMenu);
+  }
+
+  const savedTheme = readPreference('theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+  applyLanguage(initialLanguage);
+  switcher.hidden = false;
+
+  themeToggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    updateThemeLabel();
+    savePreference('theme', root.dataset.theme);
   });
 
-  mobileNav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileBtn.setAttribute('aria-expanded', 'false');
-      mobileNav.hidden = true;
-    });
+  function setMenuOpen(open) {
+    mobileBtn.setAttribute('aria-expanded', String(open));
+    mobileNav.hidden = !open;
+    updateMenuLabel();
+  }
+
+  mobileBtn.addEventListener('click', () => setMenuOpen(mobileNav.hidden));
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
   /* ------------------------------------------------------------------------
@@ -149,17 +433,29 @@
   const modalTags = document.getElementById('modal-tags');
   let lastFocusedEl = null;
 
-  function openProjectModal(key) {
-    const data = PROJECTS[key];
-    if (!data || !modal) return;
-    lastFocusedEl = document.activeElement;
-
-    modalDate.textContent = data.date;
+  function renderProject(key) {
+    const data = root.lang === 'de' ? PROJECTS_DE[key] : PROJECTS[key];
+    modalDate.textContent = PROJECTS[key].date;
     modalTitle.textContent = data.title;
     modalSummary.textContent = data.summary;
-    modalBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
-    modalTags.innerHTML = data.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+    modalBullets.replaceChildren(...data.bullets.map(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+    modalTags.replaceChildren(...data.tags.map(text => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = text;
+      return tag;
+    }));
+  }
 
+  function openProjectModal(key) {
+    if (!PROJECTS[key] || !modal) return;
+    lastFocusedEl = document.activeElement;
+    activeProject = key;
+    renderProject(key);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     modalClose.focus();
@@ -167,6 +463,7 @@
 
   function closeProjectModal() {
     if (!modal || modal.hidden) return;
+    activeProject = null;
     modal.hidden = true;
     document.body.style.overflow = '';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
@@ -189,28 +486,26 @@
   /* ------------------------------------------------------------------------
      Copy Email Button
      ------------------------------------------------------------------------ */
-  const copyBtn = document.getElementById('copy-email-btn');
-  copyBtn?.addEventListener('click', async () => {
-    const value = copyBtn.dataset.copy;
+  let copyTimer;
+  copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-      }, 1800);
+      await navigator.clipboard.writeText(copyBtn.dataset.copy);
+      copyState = 'copied';
     } catch {
-      copyBtn.textContent = 'Copy failed';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-      }, 1800);
+      copyState = 'failed';
     }
+    copyBtn.textContent = ui[copyState];
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyState = 'copy';
+      copyBtn.textContent = ui.copy;
+    }, 1800);
   });
 
   /* ------------------------------------------------------------------------
      Contact Form -> Opens pre-filled mailto link
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
 
   contactForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -218,11 +513,11 @@
     const email = document.getElementById('sender-email').value.trim();
     const message = document.getElementById('sender-message').value.trim();
 
-    const subject = encodeURIComponent(`Website inquiry from ${name}`);
-    const body = encodeURIComponent(`Hi Abhishek,\n\n${message}\n\nBest regards,\n${name}\n(${email})`);
+    const subject = encodeURIComponent(`${ui.subject} ${name}`);
+    const body = encodeURIComponent(`${ui.greeting}\n\n${message}\n\n${ui.signOff}\n${name}\n(${email})`);
     window.location.href = `mailto:abhi.dixit.work@gmail.com?subject=${subject}&body=${body}`;
     if (formStatus) {
-      formStatus.textContent = 'Opening your email client with the message pre-filled…';
+      formStatus.textContent = ui.opening;
     }
   });
 
