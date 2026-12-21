@@ -547,6 +547,10 @@ textarea {
     );
 }
 
+.portrait-fallback[hidden] {
+  display: none;
+}
+
 .portrait-fallback span {
   font-family: var(--font-display);
   font-size: 4rem;
