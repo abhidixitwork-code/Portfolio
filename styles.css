@@ -875,28 +875,6 @@ textarea {
   display: block;
 }
 
-/* Result-figure thumbnails: show the image when present, fall back to the SVG.
-   Natural aspect ratio is preserved; wide plots may span the full card width,
-   while square figures are capped at 280px tall and centred. */
-.project-thumb {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 280px;
-  margin-inline: auto;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.project-thumb.thumb-missing {
-  display: none;
-}
-
-.project-visual:has(.project-thumb:not(.thumb-missing)) .proj-svg {
-  display: none;
-}
-
 .svg-accent-fill {
   fill: var(--accent);
   fill-opacity: 0.82;
